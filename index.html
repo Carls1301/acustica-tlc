@@ -72,6 +72,7 @@ html,body{height:100%;overflow:hidden}
 #pg .box{flex:1;min-height:0;max-height:none}
 #pg .stats,#pg .tools,#pg .nota{flex:none}
 @media (max-width:600px){.top .inner{padding-block:10px 8px}h1{font-size:28px}.sub{display:none}.stat{padding:6px 10px}.stat .v{font-size:16px}}
+.stats{grid-template-columns:minmax(0,360px);border:0;background:none}.stat{border:1px solid var(--line);border-radius:10px;padding:8px 14px}
 </style>
 </head>
 <body>
@@ -109,7 +110,7 @@ document.getElementById("tf").innerHTML=`<tr><td class="n"></td><td class="nom">
 const st=M.map(([k,L,n])=>{const p=S[k].comp?Math.round(S[k].rec/S[k].comp*100):0;return `<div class="stat"><span class="k">${n[0].toUpperCase()+n.slice(1)} · recibido <b>${S[k].np}/${S[k].tp}</b></span><span class="v">${fmt(S[k].rec)} <small>${p}%</small></span><div class="bar"><i style="width:${Math.min(100,p)}%"></i></div></div>`});
 const pt=gComp?Math.round(gRec/gComp*100):0;
 st.push(`<div class="stat"><span class="k">Total recibido</span><span class="v">${fmt(gRec)} <small>${pt}%</small></span><div class="bar"><i style="width:${Math.min(100,pt)}%"></i></div></div>`);
-document.getElementById("stats").innerHTML=st.join("");
+document.getElementById("stats").innerHTML=st[st.length-1];
 document.getElementById("q").addEventListener("input",e=>{const q=norm(e.target.value);document.querySelectorAll("#tb tr").forEach(tr=>tr.classList.toggle("hide",!!q&&!tr.dataset.q.includes(q)))});
 let z=100;try{z=+localStorage.getItem("zoom-acustica-gh")||100}catch{}
 const fitH=()=>{document.getElementById("pg").style.height=(window.innerHeight/(z/100))+"px"};addEventListener("resize",fitH);const az=()=>{document.getElementById("pg").style.zoom=z/100;fitH();document.getElementById("zr").textContent=z+"%";try{localStorage.setItem("zoom-acustica-gh",z)}catch{}};
