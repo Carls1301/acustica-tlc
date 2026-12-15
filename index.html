@@ -64,6 +64,14 @@ td.nom,th.nom{position:sticky;left:36px;z-index:2;background:var(--surface);min-
 thead th.n,thead th.nom{z-index:5;background:var(--head)}
 tfoot td{position:sticky;bottom:0;z-index:3;background:var(--head)}
 tfoot td.n,tfoot td.nom{z-index:5;background:var(--head)}
+
+/* La página no se desplaza: solo la tabla, así los títulos quedan siempre visibles */
+html,body{height:100%;overflow:hidden}
+#pg{display:flex;flex-direction:column;height:100vh}
+#pg>main.inner{flex:1;min-height:0;display:flex;flex-direction:column;gap:12px;padding-block:12px 56px;width:100%}
+#pg .box{flex:1;min-height:0;max-height:none}
+#pg .stats,#pg .tools,#pg .nota{flex:none}
+@media (max-width:600px){.top .inner{padding-block:10px 8px}h1{font-size:28px}.sub{display:none}.stat{padding:6px 10px}.stat .v{font-size:16px}}
 </style>
 </head>
 <body>
@@ -104,7 +112,7 @@ st.push(`<div class="stat"><span class="k">Total recibido</span><span class="v">
 document.getElementById("stats").innerHTML=st.join("");
 document.getElementById("q").addEventListener("input",e=>{const q=norm(e.target.value);document.querySelectorAll("#tb tr").forEach(tr=>tr.classList.toggle("hide",!!q&&!tr.dataset.q.includes(q)))});
 let z=100;try{z=+localStorage.getItem("zoom-acustica-gh")||100}catch{}
-const az=()=>{document.getElementById("pg").style.zoom=z/100;document.getElementById("zr").textContent=z+"%";try{localStorage.setItem("zoom-acustica-gh",z)}catch{}};
+const fitH=()=>{document.getElementById("pg").style.height=(window.innerHeight/(z/100))+"px"};addEventListener("resize",fitH);const az=()=>{document.getElementById("pg").style.zoom=z/100;fitH();document.getElementById("zr").textContent=z+"%";try{localStorage.setItem("zoom-acustica-gh",z)}catch{}};
 document.getElementById("zm").onclick=()=>{z=Math.max(40,z-10);az()};document.getElementById("zp").onclick=()=>{z=Math.min(200,z+10);az()};document.getElementById("zr").onclick=()=>{z=100;az()};az();
 </script>
 </body>
