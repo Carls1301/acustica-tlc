@@ -54,6 +54,16 @@ tr.hide{display:none}
 #zoomc{position:fixed;left:12px;bottom:12px;z-index:9;display:flex;align-items:center;gap:2px;background:var(--surface);border:1px solid var(--line-strong);border-radius:999px;padding:3px 6px;box-shadow:0 2px 10px rgb(0 0 0/.12);font-size:13px}
 #zoomc button{all:unset;cursor:pointer;padding:2px 8px;font-weight:700;border-radius:999px}
 #zoomc button:hover{background:var(--head)}
+
+/* Inmovilizar paneles: fila de títulos y columnas N° + Nombre */
+.box{overflow:auto;max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);border:1px solid var(--line-strong);border-radius:10px;background:var(--surface)}
+table{border-collapse:separate;border-spacing:0}
+thead th{position:sticky;top:0;z-index:3;box-shadow:inset 0 -1px 0 var(--line-strong)}
+td.n,th.n{position:sticky;left:0;z-index:2;background:var(--surface);min-width:36px;width:36px}
+td.nom,th.nom{position:sticky;left:36px;z-index:2;background:var(--surface);min-width:170px;max-width:200px;overflow:hidden;text-overflow:ellipsis;box-shadow:inset -1px 0 0 var(--line-strong)}
+thead th.n,thead th.nom{z-index:5;background:var(--head)}
+tfoot td{position:sticky;bottom:0;z-index:3;background:var(--head)}
+tfoot td.n,tfoot td.nom{z-index:5;background:var(--head)}
 </style>
 </head>
 <body>
@@ -87,7 +97,7 @@ document.getElementById("th").innerHTML=`<tr><th class="n">N°</th><th class="no
 let gComp=0,gRec=0;
 document.getElementById("tb").innerHTML=D.map(r=>{let t=0;const cells=M.map(([k])=>{const x=r.m[k];if(x&&x.na)return `<td class="ms na">No aplica</td><td></td>`;S[k].comp+=r.c;S[k].tp++;if(x){t+=x.v;S[k].rec+=x.v;S[k].np++;return `<td class="ms r ${x.v<r.c?"pa":"ok"}">${fmt(x.v)}</td><td class="f">${ff(x.f)} <i class="tag ${x.t}">${x.t}</i></td>`}return `<td class="ms pend">—</td><td></td>`}).join("");gRec+=t;return `<tr data-q="${esc(norm(r.nombre))}"><td class="n">${r.n}</td><td class="nom">${esc(r.nombre)}</td><td class="ms r">${fmt(r.c)}</td>${cells}<td class="ms r"><b>${t?fmt(t):"—"}</b></td></tr>`}).join("");
 M.forEach(([k])=>gComp+=S[k].comp);
-document.getElementById("tf").innerHTML=`<tr><td></td><td class="nom">Total</td><td class="ms r">${fmt(D.reduce((a,r)=>a+r.c,0))}</td>${M.map(([k])=>`<td class="ms r">${fmt(S[k].rec)}</td><td>${S[k].np}/${S[k].tp}</td>`).join("")}<td class="ms r">${fmt(gRec)}</td></tr>`;
+document.getElementById("tf").innerHTML=`<tr><td class="n"></td><td class="nom">Total</td><td class="ms r">${fmt(D.reduce((a,r)=>a+r.c,0))}</td>${M.map(([k])=>`<td class="ms r">${fmt(S[k].rec)}</td><td>${S[k].np}/${S[k].tp}</td>`).join("")}<td class="ms r">${fmt(gRec)}</td></tr>`;
 const st=M.map(([k,L,n])=>{const p=S[k].comp?Math.round(S[k].rec/S[k].comp*100):0;return `<div class="stat"><span class="k">${n[0].toUpperCase()+n.slice(1)} · recibido <b>${S[k].np}/${S[k].tp}</b></span><span class="v">${fmt(S[k].rec)} <small>${p}%</small></span><div class="bar"><i style="width:${Math.min(100,p)}%"></i></div></div>`});
 const pt=gComp?Math.round(gRec/gComp*100):0;
 st.push(`<div class="stat"><span class="k">Total recibido</span><span class="v">${fmt(gRec)} <small>${pt}%</small></span><div class="bar"><i style="width:${Math.min(100,pt)}%"></i></div></div>`);
