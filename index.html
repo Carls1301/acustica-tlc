@@ -89,6 +89,8 @@ td.nom,th.nom{left:28px;min-width:108px;width:108px;max-width:108px;white-space:
 #detClose{all:unset;cursor:pointer;font-size:18px;padding:4px 10px;border-radius:8px}#detClose:hover{background:var(--head)}
 #detGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden}
 #detGrid .stat{border:0;border-radius:0;padding:12px 14px}
+.det{background:#14254a;color:#fff;border-radius:6px;padding:8px 16px;letter-spacing:.02em}
+.tot-tile{padding-right:120px}@media (max-width:480px){.tot-tile{padding-right:110px}}
 </style>
 </head>
 <body>
@@ -127,7 +129,7 @@ document.getElementById("tf").innerHTML="";
 const st=M.map(([k,L,n])=>{const p=S[k].comp?Math.round(S[k].rec/S[k].comp*100):0;return `<div class="stat"><span class="k">${n[0].toUpperCase()+n.slice(1)} · recibido <b>${S[k].np}/${S[k].tp}</b></span><span class="v">${fmt(S[k].rec)} <small>${p}%</small></span><div class="bar"><i style="width:${Math.min(100,p)}%"></i></div></div>`});
 const pt=gComp?Math.round(gRec/gComp*100):0;
 st.push(`<div class="stat"><span class="k">Total recibido</span><span class="v">${fmt(gRec)} <small>${pt}%</small></span><div class="bar"><i style="width:${Math.min(100,pt)}%"></i></div></div>`);
-document.getElementById("stats").innerHTML=st[st.length-1].replace('<div class="stat">','<div class="stat tot-tile">').replace(/<\/div>$/,'<button type="button" id="detBtn" class="det" aria-label="Ver detalle por mes" title="Ver detalle por mes">📊 <span>Detalle por mes</span></button></div>');document.getElementById("detGrid").innerHTML=st.slice(0,-1).join("");const dlg=document.getElementById("det");document.getElementById("detBtn").onclick=()=>dlg.showModal();document.getElementById("detClose").onclick=()=>dlg.close();dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.close()});
+document.getElementById("stats").innerHTML=st[st.length-1].replace('<div class="stat">','<div class="stat tot-tile">').replace(/<\/div>$/,'<button type="button" id="detBtn" class="det" aria-label="Ver detalle por mes" title="Ver detalle por mes">Mensual</button></div>');document.getElementById("detGrid").innerHTML=st.slice(0,-1).join("");const dlg=document.getElementById("det");document.getElementById("detBtn").onclick=()=>dlg.showModal();document.getElementById("detClose").onclick=()=>dlg.close();dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.close()});
 document.getElementById("q").addEventListener("input",e=>{const q=norm(e.target.value);document.querySelectorAll("#tb tr").forEach(tr=>tr.classList.toggle("hide",!!q&&!tr.dataset.q.includes(q)))});
 let z=100;try{z=+localStorage.getItem("zoom-acustica-gh")||100}catch{}
 const fitH=()=>{document.getElementById("pg").style.height=(window.innerHeight/(z/100))+"px"};addEventListener("resize",fitH);const az=()=>{document.getElementById("pg").style.zoom=z/100;fitH();document.getElementById("zr").textContent=z+"%";try{localStorage.setItem("zoom-acustica-gh",z)}catch{}};
